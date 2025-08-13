@@ -1,0 +1,49 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+# auto_detect_remappings = true                             # recursive auto-detection of remappings
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+    "forge-std/=lib/forge-std/src/",
+    "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+    "openzeppelin-contracts/=lib/openzeppelin-contracts/",
+]
+
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+
+
+# Etherscan configuration for verification
+[etherscan]
+mainnet = { key = "${ETHERSCAN_API_KEY}" }
+sepolia = { key = "${ETHERSCAN_API_KEY}" }
+
+# CI configuration
+[profile.ci]
+verbosity = 3
+gas_reports = ["YieldRedirectVault", "AaveV3StrategyAdapter"]
+solc_version = "0.8.24"
+
+# Coverage configuration
+[profile.coverage]
+match_contracts = "src/*"
+no_match_contracts = "test/*"
+match_files = "src/*"
+no_match_files = "test/*"
+threshold = 90
+
+# Fuzzing configuration
+[profile.default.fuzz]
+runs = 256
+max_test_rejects = 65536
+
+# Invariant testing configuration
+[profile.default.invariant]
+runs = 25
+depth = 15
+fail_on_revert = false
+call_override = true
